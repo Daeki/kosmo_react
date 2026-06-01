@@ -21,6 +21,7 @@ public class NoticeController {
         System.out.println("notice list");
         System.out.println("main brach");
         System.out.println("Study branch");
+        System.out.println("github 연동");
         return noticeService.getList();
     }
 
