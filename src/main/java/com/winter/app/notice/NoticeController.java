@@ -20,6 +20,7 @@ public class NoticeController {
     public List<NoticeDTO> list() throws Exception {
         System.out.println("notice list");
         System.out.println("main brach");
+        System.out.println("Study branch");
         return noticeService.getList();
     }
 
