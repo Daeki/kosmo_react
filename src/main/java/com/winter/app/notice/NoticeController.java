@@ -19,6 +19,7 @@ public class NoticeController {
     @GetMapping("list")
     public List<NoticeDTO> list() throws Exception {
         System.out.println("notice list");
+        System.out.println("main brach");
         return noticeService.getList();
     }
 
