@@ -38,3 +38,30 @@ out/
 
 ### VS Code ###
 .vscode/
+
+### React & Node (Frontend) ###
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.tsbuildinfo
+
+### Sensitive Files (Environment variables) ###
+.env
+.env.local
+.env.development
+.env.development.local
+.env.test
+.env.test.local
+.env.production
+.env.production.local
+.env.staging
+.env.staging.local
+.env.config
+*.env
+*.pem
+*.key
+*.cert
+secret*
+credentials*
+
