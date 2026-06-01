@@ -1,0 +1,301 @@
+/* ==========================================================================
+   골든크러스트 (Golden Crust) 글로벌 디자인 시스템 & CSS 정의
+   ========================================================================== */
+
+:root {
+  /* 라이트 모드 컬러 변수 - 고소하고 따뜻한 빵집 테마 */
+  --bg-primary: #FCF9F5;         /* 부드러운 우유빛 크림 베이지 */
+  --bg-secondary: #F3ECE3;       /* 버터 옐로우/따뜻한 샌드 베이지 */
+  --bg-card: #FFFFFF;            /* 순백의 화이트 카드 */
+  
+  --primary: #C68B59;            /* 잘 구워진 식빵의 황금빛 골드 브라운 */
+  --primary-hover: #A96F3E;      /* 깊이감 있는 브라운 */
+  --primary-light: #F7EFE5;      /* 맑고 연한 크림 브라운 */
+  
+  --text-main: #3E2723;          /* 깊고 고소한 커피/초코 브라운 (메인 텍스트) */
+  --text-muted: #8D6E63;         /* 부드러운 코코아 브라운 (부제목/설명) */
+  --text-light: #BCAAA4;         /* 보조 설명용 옅은 텍스트 */
+  
+  --border-color: #EFE6DD;       /* 따뜻한 톤의 얇은 보더 라인 */
+  --shadow-sm: 0 2px 8px rgba(62, 39, 35, 0.04);
+  --shadow-md: 0 8px 24px rgba(62, 39, 35, 0.08);
+  --shadow-lg: 0 16px 40px rgba(62, 39, 35, 0.12);
+  
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+  
+  --font-serif: 'Playfair Display', 'Noto Sans KR', serif;
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif;
+  
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --max-width: 1200px;
+}
+
+/* 시스템 다크 모드 (사용자 설정 반응형) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #120C08;       /* 로스팅된 다크 브라운/에스프레소 블랙 */
+    --bg-secondary: #1E140E;     /* 어두운 카카오 톤 */
+    --bg-card: #1A110B;          /* 세련된 다크 브라운 카드 */
+    
+    --primary: #D9A066;          /* 빛나는 금빛 엠버 골드 */
+    --primary-hover: #F2C94C;    /* 버터 골드 */
+    --primary-light: #2A1F18;    /* 어두운 베이지 배경 */
+    
+    --text-main: #F5EBE6;        /* 크림색 화이트 (메인 텍스트) */
+    --text-muted: #C7B1A9;       /* 연한 코코아 */
+    --text-light: #8D766D;       /* 보조 설명 텍스트 */
+    
+    --border-color: #2D1F17;     /* 어두운 브라운 보더 */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* 수동 클래스로 다크모드 제어할 경우의 대비 */
+body.dark {
+  --bg-primary: #120C08;
+  --bg-secondary: #1E140E;
+  --bg-card: #1A110B;
+  --primary: #D9A066;
+  --primary-hover: #F2C94C;
+  --primary-light: #2A1F18;
+  --text-main: #F5EBE6;
+  --text-muted: #C7B1A9;
+  --text-light: #8D766D;
+  --border-color: #2D1F17;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ==========================================================================
+   글로벌 초기화 & 레이아웃
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  color: inherit;
+  outline: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 스크롤바 디자인 */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* ==========================================================================
+   공통 타이포그래피 및 UI 요소
+   ========================================================================== */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.brand-font {
+  font-family: var(--font-serif);
+  font-weight: 600;
+}
+
+/* 컨테이너 */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* 버튼 유틸리티 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: var(--transition);
+  border: none;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #FFFFFF;
+}
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(198, 139, 89, 0.3);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background-color: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid transparent;
+}
+.btn-secondary:hover {
+  background-color: var(--bg-secondary);
+  border-color: var(--primary);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+}
+.btn-outline:hover {
+  background-color: var(--bg-secondary);
+  border-color: var(--primary);
+}
+
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+}
+
+/* 카드 컴포넌트 */
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+}
+
+/* 입력 필드 */
+.form-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.form-control {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  transition: var(--transition);
+  font-size: 0.95rem;
+}
+.form-control:focus {
+  border-color: var(--primary);
+  background-color: var(--bg-card);
+  box-shadow: 0 0 0 3px rgba(198, 139, 89, 0.15);
+}
+
+/* 배지 */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+}
+.badge-primary {
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+.badge-danger {
+  background-color: #FEE2E2;
+  color: #EF4444;
+}
+.badge-success {
+  background-color: #D1FAE5;
+  color: #10B981;
+}
+
+/* ==========================================================================
+   페이지 전환 애니메이션 & 효과
+   ========================================================================== */
+
+.fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 텍스트 그라데이션 */
+.text-gold {
+  background: linear-gradient(135deg, var(--primary) 0%, #D4A373 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

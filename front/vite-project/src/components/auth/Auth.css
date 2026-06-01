@@ -1,0 +1,702 @@
+/* ==========================================================================
+   회원가입, 로그인 및 마이페이지 (AuthModal.jsx / MyPage.jsx) 스타일 정의
+   ========================================================================== */
+
+/* 1. 인증 모달 백드롭 및 컨텐츠 */
+.auth-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(18, 12, 8, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.auth-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  padding: 40px 32px;
+  border-color: var(--primary);
+  animation: authSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+}
+
+@keyframes authSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: var(--text-light);
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+.auth-close-btn:hover {
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+
+.auth-title-section {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.auth-logo-emoji {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 8px;
+}
+.auth-title-section h2 {
+  font-size: 1.6rem;
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+.auth-title-section p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* 탭 헤더 */
+.auth-tab-headers {
+  display: flex;
+  border-bottom: 2px solid var(--border-color);
+  margin-bottom: 24px;
+}
+
+.auth-tab {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-light);
+  cursor: pointer;
+  position: relative;
+  transition: var(--transition);
+}
+.auth-tab:hover {
+  color: var(--primary);
+}
+.auth-tab.active {
+  color: var(--primary);
+}
+.auth-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--primary);
+}
+
+/* 입력 필드 아이콘 통합 */
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--text-light);
+}
+
+.auth-input {
+  width: 100%;
+  padding-left: 42px !important;
+  font-size: 0.9rem;
+}
+
+.login-assist-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  margin-bottom: 24px;
+}
+
+.checkbox-label-sm {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.checkbox-sm {
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+  accent-color: var(--primary);
+}
+
+.forgot-pw-link {
+  color: var(--text-light);
+}
+.forgot-pw-link:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.auth-submit-btn {
+  margin-bottom: 24px;
+  font-size: 1rem;
+}
+
+.pw-match-status {
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-top: 4px;
+  text-align: left;
+}
+.pw-match-status.match { color: #10B981; }
+.pw-match-status.no-match { color: #EF4444; }
+
+.border-top-dash {
+  border-top: 1px dashed var(--border-color);
+  padding-top: 16px;
+  margin-top: 8px;
+}
+
+/* 소셜 간편 로그인 MOCK */
+.auth-social-mock {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 24px;
+}
+
+.social-divider {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  position: relative;
+  display: inline-block;
+}
+
+.social-mock-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.social-mock-btn {
+  flex: 1;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  border: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.social-mock-btn.kakao { background-color: #FEE500; color: #191919; }
+.social-mock-btn.naver { background-color: #03C75A; color: #FFFFFF; }
+.social-mock-btn:hover { opacity: 0.9; }
+
+/* ==========================================================================
+   마이페이지 (MyPage.jsx) 스타일 정의
+   ========================================================================== */
+
+.mypage-container {
+  padding: 60px 24px 100px;
+  text-align: left;
+}
+
+.mypage-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 40px;
+}
+.mypage-title-row h2 {
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+}
+.mypage-title-row p {
+  color: var(--text-muted);
+}
+
+/* 마이페이지 그리드 (기본 모바일 1열) */
+.mypage-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+@media (min-width: 901px) {
+  .mypage-grid {
+    grid-template-columns: 1fr 1.3fr;
+    gap: 40px;
+  }
+}
+
+.mypage-left-panel, .mypage-right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* 2-1. 프리미엄 카드 */
+.member-card {
+  border-radius: var(--radius-md);
+  padding: 32px;
+  min-height: 220px;
+  color: #FFFFFF;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.member-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* 밀가루 등급 배경 */
+.member-card.level-flour {
+  background: linear-gradient(135deg, #BCAAA4 0%, #8D6E63 100%);
+}
+/* 생반죽 등급 배경 */
+.member-card.level-dough {
+  background: linear-gradient(135deg, #D4A373 0%, #A96F3E 100%);
+}
+/* 골든크러스트 등급 배경 */
+.member-card.level-gold {
+  background: linear-gradient(135deg, #5C3D2E 0%, #2A170F 100%);
+  border: 1px solid rgba(198, 139, 89, 0.4);
+}
+
+.card-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.card-chip {
+  font-size: 1.5rem;
+}
+.card-brand {
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.card-mid-row {
+  margin: 16px 0;
+}
+.card-user-name {
+  font-size: 1.8rem;
+  color: #FFFFFF;
+  font-weight: 800;
+}
+.card-user-email {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.card-bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.card-label {
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  opacity: 0.6;
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 600;
+}
+.card-val {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* 2-2. 슬라이더 위젯 */
+.level-simulator {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.simulator-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.simulator-header h4 {
+  font-size: 1.1rem;
+}
+.sim-info {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.slider-container {
+  padding: 8px 0;
+}
+
+.slider-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+.level-badge {
+  background-color: var(--primary-light);
+  color: var(--primary);
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+}
+
+/* 레인지 슬라이더 커스텀 */
+.range-slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--border-color);
+  outline: none;
+  margin-bottom: 8px;
+}
+
+/* 레인지 크롬 핸들 (식빵처럼 보이게 커스텀화) */
+.range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: var(--primary);
+  cursor: pointer;
+  border: 3px solid var(--bg-card);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.1s ease;
+}
+.range-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  background: var(--primary-hover);
+}
+
+.slider-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--text-light);
+  font-weight: 600;
+}
+
+.bg-beige-box {
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sim-desc {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+.progress-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.progress-track {
+  width: 100%;
+  height: 6px;
+  background-color: var(--border-color);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background-color: var(--primary);
+  border-radius: var(--radius-full);
+  transition: width 0.4s ease;
+}
+
+.benefit-info-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.benefit-info-row p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  text-align: left;
+}
+
+/* 2-3. 머니/마일리지 정보 박스 */
+/* 마일리지/포인트 박스 (기본 모바일 세로 배치 및 하단 보더 점선) */
+.points-box {
+  display: flex;
+  flex-direction: column;
+  padding: 20px !important;
+}
+
+.point-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+}
+
+.border-right-dash {
+  border-right: none;
+  border-bottom: 1px dashed var(--border-color);
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 641px) {
+  .points-box {
+    flex-direction: row;
+  }
+  .border-right-dash {
+    border-right: 1px dashed var(--border-color);
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+}
+
+.point-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--primary-light);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.point-icon-box.yellow {
+  background-color: #FEFAE0;
+  color: #D4A373;
+  border: 1px solid var(--primary);
+}
+
+.point-lbl {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: block;
+}
+.point-item h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+/* 2-4. 마이페이지 공통 섹션 목록 */
+.mypage-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+}
+.section-title-row h4 {
+  font-size: 1.05rem;
+}
+.section-title-row svg {
+  color: var(--primary);
+}
+
+.empty-table-text {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  padding: 16px 0;
+}
+
+/* 빵 예약 아이템 */
+.booking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.booking-item {
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.booking-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.booking-date-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+}
+
+.booking-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.booking-info h5 {
+  font-size: 0.92rem;
+}
+.booking-info span {
+  font-size: 0.78rem;
+  color: var(--text-light);
+}
+
+/* 최근 구매 정보 리스트 */
+.order-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.order-history-item {
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.order-main-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.order-date {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.order-id {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--text-light);
+}
+
+.order-title-name {
+  font-size: 0.92rem;
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.order-price-status {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.order-cash {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+/* 3. 독립 실행형 로그인/회원가입 페이지 스타일 */
+.auth-page-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 200px); /* 헤더와 푸터를 고려한 최소 높이 */
+  padding: 60px 24px;
+  background-color: var(--bg-primary);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.auth-page-card {
+  width: 100%;
+  max-width: 440px; /* 기존 모달의 max-width와 동일하게 설정하여 넓이를 조절 */
+  padding: 40px 32px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  box-sizing: border-box;
+}
+
+.auth-page-card .auth-submit-btn {
+  margin-top: 12px;
+}
+
+@media (max-width: 480px) {
+  .auth-page-card {
+    padding: 32px 20px;
+  }
+}
+

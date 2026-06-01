@@ -1,0 +1,565 @@
+/* ==========================================================================
+   상품 소개 (ProductList.jsx) 스타일 정의
+   ========================================================================== */
+
+.products-container {
+  padding: 60px 24px 100px;
+}
+
+.products-hero {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.products-hero h2 {
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+}
+.products-hero p {
+  color: var(--text-muted);
+}
+
+/* 컨트롤 바 (필터 + 검색 - 기본 모바일 스타일) */
+.control-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 24px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.category-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cat-tab {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  padding: 10px 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.cat-tab:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.cat-tab.active {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+}
+
+.search-box-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: auto;
+  width: 100%;
+}
+
+@media (min-width: 769px) {
+  .control-bar {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .search-box-wrapper {
+    min-width: 300px;
+    width: auto;
+  }
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--text-light);
+}
+
+.search-input-field {
+  width: 100%;
+  padding-left: 42px;
+  padding-right: 36px;
+  font-size: 0.9rem;
+}
+
+.clear-search-btn {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: var(--text-light);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+.clear-search-btn:hover {
+  color: var(--text-main);
+}
+
+/* 상품 리스트 그리드 (기본 모바일 1열) */
+.products-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 551px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 901px) {
+  .products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1201px) {
+  .products-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* 상품 개별 카드 */
+.product-card {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  height: 100%;
+}
+
+/* 찜 버튼 */
+.fav-btn {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.fav-btn:hover {
+  color: #EF4444;
+  border-color: #FCA5A5;
+  transform: scale(1.1);
+}
+.fav-btn.active {
+  color: #EF4444;
+  border-color: #EF4444;
+  background-color: #FEE2E2;
+}
+
+.text-danger {
+  color: #EF4444;
+}
+
+/* 카드 이미지 영역 (대표 에모지 배경) */
+.product-image-area {
+  position: relative;
+  height: 180px;
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.product-emoji {
+  font-size: 4.5rem;
+  transition: var(--transition);
+}
+
+.product-card:hover .product-emoji {
+  transform: scale(1.15) rotate(4deg);
+}
+
+/* 상태 배지 */
+.card-tag-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+}
+.tag-best { background-color: #FEE2E2; color: #EF4444; }
+.tag-signature { background-color: var(--primary-light); color: var(--primary); }
+.tag-health { background-color: #D1FAE5; color: #10B981; }
+.tag-new { background-color: #DBEAFE; color: #3B82F6; }
+.tag-popular { background-color: #FEFAE0; color: #D4A373; border: 1px solid var(--primary); }
+.tag-chef { background-color: #F3E8FF; color: #9333EA; }
+
+/* 품절 표시 레이어 */
+.sold-out {
+  opacity: 0.65;
+}
+.soldout-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(62, 39, 35, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: grayscale(1);
+}
+.soldout-overlay span {
+  color: #FFFFFF;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: 2px solid #FFFFFF;
+  padding: 6px 16px;
+  border-radius: var(--radius-sm);
+}
+
+/* 카드 텍스트 */
+.product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  flex-grow: 1;
+}
+
+.title-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 4px;
+}
+.title-price-row h3 {
+  font-size: 1.1rem;
+}
+.price-tag {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.short-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+  flex-grow: 1;
+}
+
+.card-footer-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border-color);
+  padding-top: 12px;
+  margin-top: 4px;
+}
+
+.rating-info {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.review-count {
+  color: var(--text-light);
+  font-weight: 400;
+}
+
+.baking-status-info {
+  font-size: 0.78rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* 검색결과 없음 */
+.empty-products {
+  padding: 80px 24px;
+  text-align: center;
+}
+.no-result-emoji {
+  font-size: 4rem;
+  margin-bottom: 16px;
+}
+.empty-products h3 {
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+}
+.empty-products p {
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   상품 상세 모달 윈도우 스타일
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(18, 12, 8, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.product-modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 24px;
+  border-color: var(--primary);
+  animation: modalSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--bg-secondary);
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+.modal-close-btn:hover {
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+
+.modal-body-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 769px) {
+  .product-modal-content {
+    padding: 40px;
+  }
+  .modal-body-grid {
+    grid-template-columns: 1fr 1.2fr;
+    gap: 40px;
+  }
+}
+
+/* 모달 이미지 패널 */
+.modal-image-panel {
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  height: 100%;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+}
+
+.modal-emoji-bg {
+  font-size: 8rem;
+  line-height: 1;
+  margin-bottom: 24px;
+  animation: floatMini 4s ease-in-out infinite;
+}
+
+@keyframes floatMini {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.baking-calendar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  background-color: var(--bg-card);
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+}
+
+/* 모달 디테일 정보 패널 */
+.modal-details-panel {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal-title-header {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 16px;
+}
+.modal-title-header h2 {
+  font-size: 1.8rem;
+  margin-bottom: 4px;
+}
+.modal-price {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.modal-long-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.bread-specs {
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.85rem;
+}
+
+.spec-row {
+  display: flex;
+}
+.spec-label {
+  width: 90px;
+  font-weight: 700;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.spec-val {
+  color: var(--text-main);
+}
+.allergy-alert {
+  color: #EF4444;
+  font-weight: 500;
+}
+
+/* 컨트롤 (수량, 구매) */
+.purchase-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 20px;
+}
+
+.qty-selector {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  align-self: flex-start;
+  overflow: hidden;
+}
+
+.qty-btn {
+  background: none;
+  border: none;
+  width: 36px;
+  height: 36px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.qty-btn:hover:not(:disabled) {
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+.qty-btn:disabled {
+  color: var(--text-light);
+  cursor: not-allowed;
+}
+
+.qty-number {
+  width: 40px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.total-calculation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 1rem;
+}
+.calc-total {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.modal-action-buttons {
+  display: flex;
+  gap: 12px;
+}
+.flex-1 {
+  flex-grow: 1;
+}
+
+.modal-sold-out-box {
+  border: 1px solid #EF4444;
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  background-color: #FEE2E2;
+  color: #EF4444;
+  font-size: 0.9rem;
+  text-align: center;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
