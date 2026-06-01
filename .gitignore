@@ -64,4 +64,6 @@ coverage/
 *.cert
 secret*
 credentials*
+.antigravity/
+
 
